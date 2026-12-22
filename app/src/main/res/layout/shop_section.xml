@@ -1,0 +1,29 @@
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/scroll" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="@dimen/size_12" android:paddingEnd="@dimen/size_12" android:paddingBottom="@dimen/size_12">
+            <FrameLayout android:id="@+id/banner" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="@dimen/size_6" android:layout_marginEnd="@dimen/size_6" android:background="@drawable/panel" android:visibility="gone">
+                <ImageView android:layout_width="@dimen/size_146" android:layout_height="@dimen/size_114" android:layout_gravity="bottom|end" android:src="@drawable/banner_apple" android:importantForAccessibility="no"/>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/size_18" android:paddingStart="@dimen/size_18" android:paddingEnd="@dimen/size_116">
+                    <TextView android:id="@+id/headline" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="@dimen/text_23" android:textColor="@android:color/white" android:text="@string/hero_text" android:fontFamily="sans-serif-black" android:letterSpacing="-0.03"/>
+                    <TextView android:id="@+id/deal" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="@dimen/text_13" android:textColor="@color/lime" android:layout_marginTop="@dimen/size_8"/>
+                </LinearLayout>
+            </FrameLayout>
+            <com.google.android.material.tabs.TabLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/tabs" android:layout_marginTop="@dimen/size_10" android:layout_marginBottom="@dimen/size_6" android:background="@color/paper"
+                app:tabMode="scrollable" app:tabMinWidth="0dp" app:tabPaddingStart="@dimen/size_14" app:tabPaddingEnd="@dimen/size_14"
+                app:tabTextAppearance="@style/StoreLabel" app:tabTextColor="@color/selected_text" app:tabSelectedTextColor="@color/on_green"
+                app:tabBackground="@drawable/selected_pill" app:tabIndicatorHeight="0dp" app:tabRippleColor="@android:color/transparent"/>
+            <LinearLayout android:id="@+id/order_bar" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+                <TextView android:id="@+id/cart_heading" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:textSize="@dimen/text_23" android:textColor="@color/ink" android:padding="@dimen/size_6" android:textStyle="bold" android:text="@string/cart"/>
+                <Button android:id="@+id/history" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/StoreButton" android:text="@string/my_orders"/>
+            </LinearLayout>
+            <LinearLayout android:id="@+id/admin_tools" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:visibility="gone" android:paddingStart="@dimen/size_6" android:paddingEnd="@dimen/size_6">
+                <Button android:id="@+id/add_product" style="@style/StoreButton" android:layout_width="0dp"
+                    android:layout_weight="1" android:layout_height="wrap_content" android:text="@string/add_product"/>
+                <Button android:id="@+id/categories" style="@style/StoreButton" android:layout_width="0dp"
+                    android:layout_weight="1" android:layout_marginStart="@dimen/size_8" android:layout_height="wrap_content" android:text="@string/categories"/>
+            </LinearLayout>
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/products" android:layout_width="match_parent" android:layout_height="wrap_content" android:nestedScrollingEnabled="false"/>
+            <TextView android:id="@+id/total" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="@dimen/text_21" android:textColor="@color/ink" android:textStyle="bold" android:padding="@dimen/size_8"/>
+            <Button android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/review" style="@style/StoreButton" android:layout_marginStart="@dimen/size_6"/>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>

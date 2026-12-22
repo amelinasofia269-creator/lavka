@@ -40,13 +40,6 @@ public class MainActivity extends AppCompatActivity {
             category = state.getInt("category");
             cart = state.getBoolean("cart");
         }
-        total = findViewById(R.id.total);
-        RecyclerView list = findViewById(R.id.products);
-        int width = getResources().getConfiguration().screenWidthDp;
-        list.setLayoutManager(new GridLayoutManager(this, width < 300 ? 1 : width >= 600 ? 3 : 2));
-        list.setNestedScrollingEnabled(false);
-        list.setAdapter(adapter);
-        tabs = findViewById(R.id.tabs);
         repository = new ShopRepository(this);
         accounts = new Accounts(this);
         findViewById(R.id.root).setVisibility(View.INVISIBLE);
@@ -70,7 +63,7 @@ public class MainActivity extends AppCompatActivity {
                     ((TextView)findViewById(R.id.account)).setText(getString(
                             user.admin ? R.string.admin : R.string.pickup, user.login));
                     if (user.admin) {
-                        cart = false;
+                        if (cart) showSection(false);
                         findViewById(R.id.navigation).setVisibility(View.GONE);
                         total.setVisibility(View.GONE);
                     }
@@ -81,6 +74,33 @@ public class MainActivity extends AppCompatActivity {
                 runOnUiThread(this::returnToLogin);
             }
         });
+        BottomNavigationView nav = findViewById(R.id.navigation);
+        showSection(cart);
+        nav.setSelectedItemId(cart ? R.id.cart : R.id.catalog);
+        nav.setOnItemSelectedListener(item -> {
+            boolean next = item.getItemId() == R.id.cart;
+            if (next != cart) showSection(next);
+            return true;
+        });
+    }
+
+    private void showSection(boolean basket) {
+        if (getSupportFragmentManager().isStateSaved()) return;
+        cart = basket;
+        ShopSection section = (ShopSection) getSupportFragmentManager().findFragmentById(R.id.section);
+        if (section == null || (section instanceof CartFragment) != cart) {
+            if (tabs != null) ((RecyclerView)findViewById(R.id.products)).setAdapter(null);
+            section = cart ? new CartFragment() : new CatalogFragment();
+            getSupportFragmentManager().beginTransaction().replace(R.id.section, section).commitNow();
+        }
+        currentSection = section;
+        total = findViewById(R.id.total);
+        RecyclerView list = findViewById(R.id.products);
+        int width = getResources().getConfiguration().screenWidthDp;
+        list.setLayoutManager(new GridLayoutManager(this, width < 300 ? 1 : width >= 600 ? 3 : 2));
+        list.setNestedScrollingEnabled(false);
+        list.setAdapter(adapter);
+        tabs = findViewById(R.id.tabs);
         tabs.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
             @Override public void onTabSelected(TabLayout.Tab tab) {
                 category = (int) tab.getTag();
@@ -102,14 +122,23 @@ public class MainActivity extends AppCompatActivity {
             if (visible.isEmpty()) nav.setSelectedItemId(R.id.catalog);
             else reviewOrder();
         });
-        nav.setSelectedItemId(cart ? R.id.cart : R.id.catalog);
-        nav.setOnItemSelectedListener(item -> {
-            cart = item.getItemId() == R.id.cart;
-            refresh();
-            findViewById(R.id.scroll).scrollTo(0, 0);
-            return true;
-        });
+        populateTabs();
         refresh();
+    }
+
+    private ShopSection currentSection;
+
+    private void populateTabs() {
+        tabs.removeAllTabs();
+        tabs.addTab(tabs.newTab().setText(R.string.all).setTag(0), false);
+        TabLayout.Tab selected = tabs.getTabAt(0);
+        for (java.util.Map.Entry<Integer,String> entry : catalog.categories.entrySet()) {
+            TabLayout.Tab tab = tabs.newTab().setText(entry.getValue()).setTag(entry.getKey());
+            tabs.addTab(tab, false);
+            if (entry.getKey() == category) selected = tab;
+        }
+        if (catalog.categories.isEmpty() && category != 0) return;
+        tabs.selectTab(selected);
     }
 
     @Override
@@ -141,17 +170,7 @@ public class MainActivity extends AppCompatActivity {
                     if (isDestroyed() || isFinishing()) return;
                     boolean rebuild = !catalog.categories.equals(result.categories);
                     catalog = result;
-                    if (rebuild || tabs.getTabCount() == 0) {
-                        tabs.removeAllTabs();
-                        tabs.addTab(tabs.newTab().setText(R.string.all).setTag(0), false);
-                        TabLayout.Tab selected = tabs.getTabAt(0);
-                        for (java.util.Map.Entry<Integer,String> entry : result.categories.entrySet()) {
-                            TabLayout.Tab tab = tabs.newTab().setText(entry.getValue()).setTag(entry.getKey());
-                            tabs.addTab(tab, false);
-                            if (entry.getKey() == category) selected = tab;
-                        }
-                        tabs.selectTab(selected);
-                    }
+                    if (rebuild || tabs.getTabCount() == 0) populateTabs();
                     refresh();
                 });
             } catch (SecurityException expired) {
@@ -233,8 +252,7 @@ public class MainActivity extends AppCompatActivity {
                 ((TextView)findViewById(R.id.deal)).setText(getString(R.string.apple_deal, money(product.price)));
             }
             sum += product.count * product.price;
-            boolean matches = category == 0 || category == product.category;
-            if (cart ? product.count > 0 : matches) visible.add(product);
+            if (currentSection.includes(product, category)) visible.add(product);
         }
         total.setVisibility(cart ? View.VISIBLE : View.GONE);
         total.setText(sum == 0 ? getString(R.string.empty) : getString(R.string.order_sum, money(sum)));
