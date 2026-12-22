@@ -1,0 +1,21 @@
+<resources>
+    <string name="my_orders">Мои заказы</string>
+    <string name="all_orders">Все заказы</string>
+    <string name="order_pickup">Заказ на самовывоз</string>
+    <string name="confirm_order">Оформить заказ</string>
+    <string name="cart_changed">Состав корзины или цены изменились. Проверьте заказ ещё раз.</string>
+    <string name="placed">Заказ №%1$d оформлен</string>
+    <string name="checkout_failed">Не удалось оформить заказ. Проверьте корзину.</string>
+    <string name="history_failed">Не удалось обновить заказы. Откройте список повторно.</string>
+    <string name="no_orders">Заказов пока нет</string>
+    <string name="order_title">Заказ №%1$d · %2$s</string>
+    <string name="order_owner">%1$s · %2$s</string>
+    <string name="item_breakdown">%1$s, %2$s\n%3$d × %4$s ₽ = %5$s ₽</string>
+    <string name="go_back">Назад</string>
+    <string-array name="statuses">
+        <item>Новый</item><item>Собирается</item><item>Готов к выдаче</item><item>Выдан</item>
+    </string-array>
+    <string-array name="actions">
+        <item>Начать сборку</item><item>Готов к выдаче</item><item>Подтвердить выдачу</item>
+    </string-array>
+</resources>

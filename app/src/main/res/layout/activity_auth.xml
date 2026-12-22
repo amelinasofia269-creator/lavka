@@ -1,0 +1,26 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/auth_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true">
+    <LinearLayout android:id="@+id/form" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:gravity="center_vertical" android:visibility="invisible" android:padding="@dimen/gap">
+        <ImageView android:layout_width="@dimen/size_72" android:layout_height="@dimen/size_72" android:src="@drawable/apple_legacy"
+            android:layout_marginBottom="@dimen/size_12" android:importantForAccessibility="no"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/app_name" android:textColor="@color/green" android:textSize="@dimen/title" android:textStyle="bold"/>
+        <TextView android:id="@+id/heading" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textSize="@dimen/body" android:layout_marginTop="@dimen/gap" android:layout_marginBottom="@dimen/gap"/>
+        <EditText android:id="@+id/login" android:autofillHints="username" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="@dimen/touch" android:inputType="textNoSuggestions" android:hint="@string/login"
+            android:maxLength="32" android:singleLine="true" android:saveEnabled="true"/>
+        <EditText android:id="@+id/password" android:autofillHints="password" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="@dimen/touch" android:inputType="textPassword" android:hint="@string/password"
+            android:maxLength="128" android:singleLine="true" android:saveEnabled="false"/>
+        <EditText android:id="@+id/repeat" android:autofillHints="newPassword" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="@dimen/touch" android:inputType="textPassword" android:hint="@string/repeat"
+            android:maxLength="128" android:singleLine="true" android:saveEnabled="false"/>
+        <Button android:id="@+id/submit" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap"/>
+        <Button android:id="@+id/switch_mode" style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,22 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/gap">
+        <EditText android:importantForAutofill="no" android:id="@+id/category_name" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="@string/category_name" android:inputType="textCapSentences" android:maxLength="30" android:minHeight="@dimen/touch"/>
+        <LinearLayout android:id="@+id/product_fields" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <EditText android:importantForAutofill="no" android:id="@+id/item_name" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="@string/item_name" android:inputType="textCapSentences" android:maxLength="64" android:minHeight="@dimen/touch"/>
+        <EditText android:importantForAutofill="no" android:id="@+id/item_pack" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="@string/item_pack" android:inputType="text" android:maxLength="32" android:minHeight="@dimen/touch"/>
+        <EditText android:importantForAutofill="no" android:id="@+id/item_cost" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="@string/item_cost" android:inputType="numberDecimal" android:maxLength="9" android:minHeight="@dimen/touch"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/choose_category" android:labelFor="@id/category_spinner"/>
+        <Spinner android:id="@+id/category_spinner" android:layout_width="match_parent" android:layout_height="@dimen/touch"/>
+        <EditText android:importantForAutofill="no" android:id="@+id/item_description" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="@string/item_description" android:inputType="textCapSentences|textMultiLine" android:maxLength="300" android:minHeight="@dimen/touch"/>
+        <CheckBox android:id="@+id/in_stock" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/in_stock"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/stock_warning" android:textColor="@color/muted"/>
+        </LinearLayout>
+        <Button android:id="@+id/remove_entry" style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/remove_item" android:textAllCaps="false"/>
+    </LinearLayout>
+</ScrollView>

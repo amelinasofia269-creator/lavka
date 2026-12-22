@@ -1,0 +1,11 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_margin="@dimen/size_6" android:padding="@dimen/size_10" android:background="@drawable/tile">
+    <TextView android:id="@+id/emoji" android:layout_width="match_parent" android:layout_height="@dimen/size_98" android:textSize="@dimen/text_62" android:textColor="@color/ink" android:gravity="center" android:importantForAccessibility="no"/>
+    <TextView android:id="@+id/name" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="@dimen/body" android:textColor="@color/ink" android:textStyle="bold" android:layout_marginTop="@dimen/size_6"/>
+    <TextView android:id="@+id/price" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="@dimen/text_13" android:textColor="@color/muted" android:layout_marginTop="@dimen/size_3"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginTop="@dimen/size_5">
+        <Button android:id="@+id/minus" style="@style/Quantity" android:text="@string/minus"/>
+        <TextView android:id="@+id/count" android:layout_width="0dp" android:layout_height="wrap_content" android:textSize="@dimen/text_17" android:textColor="@color/ink" android:layout_weight="1" android:textStyle="bold" app:autoSizeTextType="uniform" app:autoSizeMinTextSize="@dimen/text_10" app:autoSizeMaxTextSize="@dimen/text_17" android:singleLine="true"/>
+        <Button android:id="@+id/plus" style="@style/Quantity" android:text="@string/plus"/>
+        <Button android:id="@+id/edit_price" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/StoreButton" android:visibility="gone" android:text="@string/edit_item"/>
+    </LinearLayout>
+</LinearLayout>

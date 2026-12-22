@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Лавка · Макет магазина</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e3eee5;color:#153d2d;font:16px system-ui;display:grid;place-items:center;min-height:100dvh}
+main{background:white;width:min(100%,420px);height:min(880px,100dvh);border-radius:32px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 80px #163e291c}
+header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{padding:22px 20px 14px;font-weight:900;font-size:29px;letter-spacing:-1.4px;color:#087445}
+small{font-size:13px;letter-spacing:0;color:#64776b;font-weight:500}
+section{overflow:auto;padding:0 18px 20px;flex:1;scrollbar-width:thin}
+aside{background:#105d3a;color:white;padding:20px;border-radius:22px;position:relative;overflow:hidden}
+aside b{font-size:25px;line-height:1.1;letter-spacing:-.8px}aside p{color:#d2f6ad;font-size:13px;margin:10px 0 0}
+aside svg{position:absolute;width:47%;right:-6px;bottom:-7px}
+button{border:0;background:#eff5ef;color:#165d39;border-radius:16px;cursor:pointer;font:600 14px system-ui;padding:10px 14px;white-space:nowrap}
+button:hover{filter:brightness(.94)}.active,.buy{background:#087445;color:white}
+.tabs{display:flex;gap:6px;overflow:auto;padding:16px 0;scrollbar-width:none}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+article{border:1px solid #e2ebe4;border-radius:20px;padding:10px;display:flex;flex-direction:column;gap:5px}
+figure{margin:0;background:#f4f7ed;border-radius:14px;text-align:center;font-size:68px;padding:9px 0}
+article:nth-child(3n+2) figure{background:#fff5e6}article:nth-child(3n) figure{background:#f0f5fb}
+article strong{font-size:17px}article .line{margin-top:auto;padding-top:8px}
+.buy{font-size:21px;padding:4px 11px;border-radius:12px}
+nav{padding:12px 18px 18px;border-top:1px solid #edf1ea}nav button{flex:1}
+h2{letter-spacing:-.8px}dialog{border:0;border-radius:24px;color:inherit;width:min(90%,360px)}dialog::backdrop{background:#102a2088}
+@media(max-width:450px){main{border-radius:0}}
+</style>
+<main>
+<header>Лавка<small>Самовывоз · Макет</small></header>
+<section></section>
+<nav><button onclick="go(false)">Каталог</button><button onclick="go(true)">Корзина</button></nav>
+</main>
+<dialog><div></div><form method="dialog"><button>Вернуться</button></form></dialog>
+<script>
+const items=[['🍎','Яблоки Гала','500 г',119,1],['🍌','Бананы','500 г',89,1],['🥛','Молоко 3,2%','1 л',90,2],['🍞','Хлеб пшеничный','400 г',50,3],['🧀','Сыр Гауда','200 г',189,2],['🥐','Круассан','80 г',79,3]]
+const cats=['Все','Фрукты','Молочное','Выпечка'], q=items.map(()=>0)
+const page=document.querySelector('section'),nav=document.querySelectorAll('nav button')
+let cart=false,cat=0
+function go(v){cart=v;render();page.scrollTop=0}
+function change(i,d){q[i]=Math.max(0,q[i]+d);render()}
+function check(){
+ const dlg=document.querySelector('dialog')
+ dlg.querySelector('div').innerHTML='<h2>Проверка заказа</h2>'+items.map(([e,n,w,p],i)=>q[i]?'<p>'+n+' × '+q[i]+' — '+p*q[i]+' ₽</p>':'').join('')+'<h3>Итого '+total()+' ₽</h3><p>Это макет. Заказ не отправляется.</p>'
+ dlg.showModal()
+}
+function total(){return items.reduce((s,x,i)=>s+q[i]*x[3],0)}
+function render(){
+ const sc=page.querySelector('.tabs')?.scrollLeft||0
+ nav[0].className=cart?'':'active';nav[1].className=cart?'active':''
+ nav[1].textContent='Корзина'+(total()?' · '+total()+' ₽':'')
+ page.innerHTML=(cart?'<h2>Корзина</h2>':`<aside><b>Свежие фрукты<br>к завтраку</b><p>Яблоки Гала · 119 ₽</p>
+<svg viewBox="0 0 180 140" aria-hidden="true"><circle cx="108" cy="94" r="84" fill="#b6e981"/><path d="M95 47Q80 19 41 22Q48 57 95 47" fill="#32894f"/><path d="M96 58Q94 29 113 18" stroke="#55331d" fill="none" stroke-width="6"/><path d="M96 49C30 17 21 100 63 133Q76 142 97 136C155 161 182 18 96 49" fill="#ff583b"/><path d="M62 63Q52 69 53 84" stroke="#ffb886" stroke-width="9" stroke-linecap="round" fill="none"/></svg></aside>
+<div class="tabs">${cats.map((c,i)=>`<button class="${cat===i?'active':''}" onclick="cat=${i};render()">${c}</button>`).join('')}</div>`)+
+'<div class="grid">'+items.map(([e,n,w,p,c],i)=>(cart?!q[i]:cat&&cat!==c)?'':`
+<article><figure>${e}</figure><b>${n}</b><small>${w} · ${p} ₽</small>
+<div class="line">${q[i]?`<button class="buy" aria-label="Убрать ${n}" onclick="change(${i},-1)">−</button><b>${q[i]}</b>`:'<strong>'+p+' ₽</strong>'}<button class="buy" aria-label="Добавить ${n}" onclick="change(${i},1)">+</button></div></article>`).join('')+'</div>'+
+(cart?(total()?'<h2>Итого '+total()+' ₽</h2><button class="active" onclick="check()">Проверить заказ</button>':'<p>Пока здесь пусто.</p><button onclick="go(false)">Выбрать продукты</button>'):'')
+ if(!cart)page.querySelector('.tabs').scrollLeft=sc
+}
+render()
+</script>
+</html>

@@ -1,0 +1,6 @@
+<inset xmlns:android="http://schemas.android.com/apk/res/android" android:insetLeft="@dimen/size_3" android:insetRight="@dimen/size_3" android:insetTop="@dimen/size_5" android:insetBottom="@dimen/size_5">
+    <selector>
+        <item android:state_selected="true" android:drawable="@drawable/chosen"/>
+        <item android:drawable="@drawable/normal"/>
+    </selector>
+</inset>

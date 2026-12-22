@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">Лавка</string>
+    <string name="catalog">Каталог</string>
+    <string name="cart">Корзина</string>
+    <string name="all">Все</string>
+    <string name="fruit">Фрукты</string>
+    <string name="dairy">Молочное</string>
+    <string name="bread">Выпечка</string>
+    <string name="apple">🍎 Яблоки Гала</string>
+    <string name="banana">🍌 Бананы</string>
+    <string name="milk">🥛 Молоко 3,2%</string>
+    <string name="loaf">🍞 Хлеб пшеничный</string>
+    <string name="cheese">🧀 Сыр Гауда</string>
+    <string name="croissant">🥐 Круассан</string>
+    <string name="grams">%1$d г</string>
+    <string name="liter">1 л</string>
+    <string name="price">%1$s · %2$s ₽</string>
+    <string name="db_error">Не удалось обновить корзину. Попробуйте ещё раз.</string>
+    <string name="empty">Корзина пуста</string>
+    <string name="plus">+</string>
+    <string name="minus">−</string>
+    <string name="add">Добавить %1$s</string>
+    <string name="remove">Убрать %1$s</string>
+</resources>

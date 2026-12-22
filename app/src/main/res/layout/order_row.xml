@@ -1,0 +1,14 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+    android:layout_marginBottom="@dimen/size_12" android:background="@drawable/tile" android:padding="@dimen/gap">
+    <TextView android:id="@+id/order_number" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textStyle="bold" android:textColor="@color/green" android:textSize="@dimen/text_18"/>
+    <TextView android:id="@+id/order_date" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="@color/muted" android:layout_marginTop="@dimen/size_4"/>
+    <TextView android:id="@+id/order_items" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="@color/ink" android:layout_marginTop="@dimen/size_12" android:textSize="@dimen/body"/>
+    <TextView android:id="@+id/order_amount" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="@color/ink" android:layout_marginTop="@dimen/size_12" android:textSize="@dimen/text_18" android:textStyle="bold"/>
+    <Button android:id="@+id/advance" android:layout_width="match_parent" android:layout_height="wrap_content"
+        style="@style/StoreButton" android:visibility="gone"/>
+</LinearLayout>

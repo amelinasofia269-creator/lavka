@@ -1,0 +1,29 @@
+<resources>
+    <string name="add_product">+ Товар</string>
+    <string name="categories">Категории</string>
+    <string name="new_category">Добавить категорию</string>
+    <string name="edit_category">Изменить категорию</string>
+    <string name="new_product">Добавить товар</string>
+    <string name="edit_product">Изменить товар</string>
+    <string name="edit_item">Изменить</string>
+    <string name="item_name">Название товара</string>
+    <string name="item_pack">Фасовка, например 500 г</string>
+    <string name="item_description">Описание (необязательно)</string>
+    <string name="item_cost">Цена в рублях</string>
+    <string name="category_name">Название категории</string>
+    <string name="choose_category">Категория</string>
+    <string name="in_stock">В продаже</string>
+    <string name="unavailable">Снят с продажи · %1$s</string>
+    <string name="remove_item">Удалить</string>
+    <string name="remove_question">Удалить «%1$s»?</string>
+    <string name="remove_warning">Товар исчезнет из каталога и корзин. Оформленные заказы сохранятся.</string>
+    <string name="stock_warning">При снятии с продажи товар исчезнет из корзин покупателей.</string>
+    <string name="occupied">Сначала перенесите товары из этой категории, включая снятые с продажи.</string>
+    <string name="duplicate_category">Такая категория уже есть</string>
+    <string name="category_first">Сначала добавьте категорию</string>
+    <string name="admin_done">Изменения сохранены</string>
+    <string name="admin_failed">Сохранить изменения не удалось</string>
+    <string name="reserved_category">Выберите другое название категории</string>
+    <string name="product_info">%1$s · %2$s</string>
+    <string name="fallback_emoji">🛒</string>
+</resources>

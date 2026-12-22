@@ -1,0 +1,13 @@
+<resources>
+    <color name="paper">#FFFFFF</color>
+    <color name="ink">#153D2D</color>
+    <color name="muted">#617569</color>
+    <color name="edge">#E2EBE4</color>
+    <color name="pale">#EFF5EF</color>
+    <color name="apple_bg">#B6E981</color>
+    <color name="hero">#105D3A</color>
+    <color name="lime">#D2F6AD</color>
+    <color name="warm">#FFF5E6</color>
+    <color name="cool">#F0F5FB</color>
+    <color name="fresh">#F4F7ED</color>
+</resources>

@@ -1,0 +1,25 @@
+<resources>
+    <string name="setup_info">Создайте администратора на этом устройстве. Запомните пароль. После настройки можно будет регистрировать покупателей.</string>
+    <string name="create_admin">Создать администратора</string>
+    <string name="sign_in">Войти</string>
+    <string name="sign_up">Зарегистрироваться</string>
+    <string name="registration">Регистрация покупателя</string>
+    <string name="to_register">Создать аккаунт покупателя</string>
+    <string name="to_login">Уже есть аккаунт? Войти</string>
+    <string name="login">Логин</string>
+    <string name="password">Пароль</string>
+    <string name="repeat">Повторите пароль</string>
+    <string name="bad_login">От 3 до 32 букв, цифр или знаков . _ -</string>
+    <string name="bad_password">Введите не менее 8 символов</string>
+    <string name="required">Заполните поле</string>
+    <string name="mismatch">Пароли не совпадают</string>
+    <string name="taken">Этот логин уже занят</string>
+    <string name="invalid">Неверный логин или пароль</string>
+    <string name="success">Регистрация успешна</string>
+    <string name="admin">Администратор · %1$s</string>
+    <string name="sign_out">Выйти</string>
+    <string name="save">Сохранить</string>
+    <string name="bad_price">Введите сумму от 0,01 до 999999,99 ₽</string>
+    <string name="auth_error">Не удалось открыть аккаунт. Повторите попытку.</string>
+    <string name="waiting">Подождите…</string>
+</resources>

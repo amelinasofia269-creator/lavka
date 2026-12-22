@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.Lavka" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="materialButtonStyle">@style/StoreButton</item>
+        <item name="colorPrimary">@color/green</item>
+        <item name="colorOnPrimary">@color/on_green</item>
+        <item name="colorSecondary">@color/green</item>
+    </style>
+</resources>
