@@ -76,7 +76,11 @@ public class ShopTest {
             assertEquals(2, tabs.getSelectedTabPosition());
             com.google.android.material.bottomnavigation.BottomNavigationView nav = screen.findViewById(R.id.navigation);
             nav.setSelectedItemId(R.id.cart);
+            assertTrue(screen.getSupportFragmentManager().findFragmentById(R.id.section) instanceof CartFragment);
             assertEquals(screen.getString(R.string.empty), ((TextView)screen.findViewById(R.id.total)).getText().toString());
+            nav.setSelectedItemId(R.id.catalog);
+            assertTrue(screen.getSupportFragmentManager().findFragmentById(R.id.section) instanceof CatalogFragment);
+            assertEquals(2, ((com.google.android.material.tabs.TabLayout)screen.findViewById(R.id.tabs)).getSelectedTabPosition());
         }
         drain();
     }
@@ -167,6 +171,26 @@ public class ShopTest {
             repo.close();
             restored.close();
         }
+        drain();
+    }
+
+    @Test public void addFromProductScreen() throws Exception {
+        Context context = RuntimeEnvironment.getApplication();
+        Accounts accounts = new Accounts(context);
+        accounts.register("owner", "password", true);
+        accounts.register("buyer", "password", false);
+        android.content.Intent intent = new android.content.Intent(context, ProductActivity.class)
+                .putExtra(ProductActivity.EXTRA_ID, 3);
+        try (var controller = Robolectric.buildActivity(ProductActivity.class, intent).setup()) {
+            drain();
+            assertTrue(((TextView)controller.get().findViewById(R.id.price)).getText().toString().contains("90"));
+            controller.get().findViewById(R.id.add_one).performClick();
+            drain();
+            ShopRepository repo = new ShopRepository(context);
+            assertEquals(1, repo.read(accounts.current()).products.get(2).count);
+            repo.close();
+        }
+        accounts.close();
         drain();
     }
 
