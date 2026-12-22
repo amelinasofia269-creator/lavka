@@ -2,7 +2,7 @@
 
 <img src="doc/screenshots/catalog.png" width="30%" alt="Каталог"> <img src="doc/screenshots/product.png" width="30%" alt="Карточка товара"> <img src="doc/screenshots/cart.png" width="30%" alt="Корзина">
 
-Экраны версии 0.7 получены в Robolectric на Android API 35 с учебными данными.
+Экраны версии 0.7 получены с учебными данными.
 
 Учебное Android-приложение продуктового магазина. Java, XML, зелёно-белое оформление.
 
