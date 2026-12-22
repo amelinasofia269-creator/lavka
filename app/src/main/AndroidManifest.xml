@@ -2,6 +2,7 @@
     <application android:supportsRtl="true" android:theme="@style/Theme.Lavka" android:label="@string/app_name" android:allowBackup="false"
         android:icon="@mipmap/ic_lavka" android:roundIcon="@mipmap/ic_lavka">
         <activity android:name=".MainActivity" android:exported="false"/>
+        <activity android:name=".ProductActivity" android:exported="false"/>
         <activity android:name=".OrdersActivity" android:exported="false"/>
         <activity android:name=".AuthActivity" android:windowSoftInputMode="adjustResize" android:exported="true">
             <intent-filter>

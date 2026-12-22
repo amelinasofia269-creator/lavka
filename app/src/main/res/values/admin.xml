@@ -24,6 +24,5 @@
     <string name="admin_done">Изменения сохранены</string>
     <string name="admin_failed">Сохранить изменения не удалось</string>
     <string name="reserved_category">Выберите другое название категории</string>
-    <string name="product_info">%1$s · %2$s</string>
     <string name="fallback_emoji">🛒</string>
 </resources>

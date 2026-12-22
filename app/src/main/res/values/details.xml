@@ -1,0 +1,5 @@
+<resources>
+    <string name="add_to_cart">Добавить в корзину</string>
+    <string name="added_one">Товар добавлен в корзину</string>
+    <string name="detail_info">%1$s · %2$s</string>
+</resources>

@@ -74,6 +74,11 @@ public class MainActivity extends AppCompatActivity {
                 runOnUiThread(this::returnToLogin);
             }
         });
+    }
+
+    @Override protected void onStart() {
+        super.onStart();
+        if (currentSection != null) return;
         BottomNavigationView nav = findViewById(R.id.navigation);
         showSection(cart);
         nav.setSelectedItemId(cart ? R.id.cart : R.id.catalog);
@@ -191,6 +196,11 @@ public class MainActivity extends AppCompatActivity {
     static String money(long amount) {
         return amount % 100 == 0 ? Long.toString(amount / 100)
                 : String.format(java.util.Locale.ROOT, "%d,%02d", amount / 100, amount % 100);
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        if (user != null) loadCatalog(0, 0);
     }
 
     private void openOrders() {
@@ -346,11 +356,8 @@ public class MainActivity extends AppCompatActivity {
                     position % 3 == 1 ? R.drawable.warm : R.drawable.cool);
             row.name.setText(name);
             row.price.setText(getString(R.string.price, product.pack, money(product.price)));
-            row.itemView.setOnClickListener(v -> new androidx.appcompat.app.AlertDialog.Builder(MainActivity.this)
-                    .setTitle(product.name)
-                    .setMessage(getString(R.string.product_info, catalog.categories.get(product.category),
-                            row.price.getText()) + (product.description.isEmpty() ? "" : "\n\n" + product.description))
-                    .setPositiveButton(android.R.string.ok, null).show());
+            row.itemView.setOnClickListener(v -> startActivity(new android.content.Intent(
+                    MainActivity.this, ProductActivity.class).putExtra(ProductActivity.EXTRA_ID, product.id)));
             if (user.admin) {
                 if (!product.available) row.price.setText(getString(R.string.unavailable, row.price.getText()));
                 row.count.setVisibility(View.GONE);
