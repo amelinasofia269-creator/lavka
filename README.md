@@ -1,10 +1,16 @@
 # Лавка
 
+<img src="doc/screenshots/catalog.png" width="30%" alt="Каталог"> <img src="doc/screenshots/product.png" width="30%" alt="Карточка товара"> <img src="doc/screenshots/cart.png" width="30%" alt="Корзина">
+
+Экраны версии 0.7 получены в Robolectric на Android API 35 с учебными данными.
+
 Учебное Android-приложение продуктового магазина. Java, XML, зелёно-белое оформление.
 
 [План](doc/plan.md) · [Анализ предметной области](doc/analysis.md) · [Интерактивный макет](doc/preview.html)
 
-Версия 0.6 · [Отчёт о проверках и тест-кейсы](doc/testing.md)
+Версия 0.7 · [Руководство покупателя](doc/user-guide.md) · [Руководство администратора](doc/admin-guide.md) · [Схема БД](doc/schema.md) · [Отчёт о проверках и тест-кейсы](doc/testing.md)
+
+Каталог и корзина размещены в отдельных фрагментах. Нажатие на карточку открывает экран товара, с которого покупатель может добавить упаковку в корзину.
 
 Макет открывается локально в браузере. Для запуска Android-проекта открыть корневую папку в Android Studio с JBR 25 и SDK 37, выполнить синхронизацию Gradle и запустить app на Android 7.0 или выше. Сборка из PowerShell — `.\gradlew.bat assembleDebug`.
 
